@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>피자 탐구</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,"Malgun Gothic",sans-serif;background:radial-gradient(circle at 8% 12%,#ffe5c9 0 7%,transparent 7.2%),radial-gradient(circle at 92% 28%,#ffe8d7 0 6%,transparent 6.2%),linear-gradient(180deg,#fff7ed,#fffaf5 55%,#fff0e3);color:#392b25}
+header{background:linear-gradient(125deg,#d95f36,#f2a34d 58%,#e9bd67);color:white;text-align:center;padding:42px 16px 46px;position:relative;overflow:hidden} header:before,header:after{content:'✦  🍕  ✦';position:absolute;font-size:28px;opacity:.24;top:16px} header:before{left:5%} header:after{right:5%}
+header h1{margin:0 0 8px;font-size:32px} header p{margin:0;font-size:15px}
+main{max-width:1080px;margin:34px auto;padding:0 18px;min-height:62vh}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;padding:18px 0}.home-card{min-height:220px;position:relative;overflow:hidden;border:2px solid #fff}
+.home-card{border:0;border-radius:20px;padding:28px 18px;background:#fff;box-shadow:0 5px 18px #70452a18;cursor:pointer;text-align:center;color:#392b25;transition:.2s}
+.home-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px #70452a28}
+.home-card .emoji{font-size:52px;display:block;margin-bottom:16px}.home-card h2{margin:0 0 8px;font-size:21px}.home-card p{margin:0;color:#806b60;line-height:1.5}
+.panel{display:none;background:rgba(255,255,255,.96);border:1px solid #f2dfce;border-radius:24px;padding:28px;box-shadow:0 10px 30px #70452a12}
+.panel.active{display:block}.back{border:0;background:#f6e7d8;color:#70452a;padding:10px 15px;border-radius:12px;font-weight:bold;cursor:pointer;margin-bottom:18px}
+h2{color:#9a4d2d}.intro{color:#715d52;line-height:1.7}
+input,select{padding:11px 13px;border:1px solid #e4cbbb;border-radius:10px;font-size:15px;margin:5px 6px 12px 0}
+.pizza-grid,.world-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:18px;margin-top:20px}
+.pizza-card,.world-card{background:linear-gradient(145deg,#fffaf5,#fff1e5);border:1px solid #f0d8c4;border-radius:18px;padding:19px;box-shadow:0 4px 13px #70452a0b;transition:transform .18s,box-shadow .18s}.pizza-card:hover,.world-card:hover{transform:translateY(-3px);box-shadow:0 8px 18px #70452a18}
+.pizza-card h3,.world-card h3{margin:0 0 8px;color:#a44f2b}.pizza-card p,.world-card p{margin:0;line-height:1.6;color:#67554b;font-size:14px}
+.tag{display:inline-block;background:#f5dfc9;color:#8c4b2b;padding:4px 8px;border-radius:20px;font-size:12px;margin-bottom:8px}
+.world-card .place{font-weight:bold;color:#9a6745;margin-bottom:7px}
+#quizArea,.quiz-question,#feedback{color:#392b25}.quiz-question{background:linear-gradient(145deg,#fff8f0,#ffeedf);border:1px solid #f0d8c4;padding:24px;border-radius:20px;margin:18px 0;box-shadow:0 5px 16px #70452a10}.quiz-question h3{margin-top:0}
+.option{display:block;width:100%;min-height:46px;text-align:left;padding:12px 14px;margin:8px 0;border:1px solid #d9b99f;border-radius:10px;background:#fff; color:#392b25 !important;-webkit-text-fill-color:#392b25;font-family:Arial,"Malgun Gothic",sans-serif;font-size:16px;font-weight:600;line-height:1.45;opacity:1;cursor:pointer;appearance:none;-webkit-appearance:none}
+.option:hover{background:#fff0df;transform:translateX(3px)}.option:disabled{cursor:default}.correct{border-color:#4b9b69;background:#eaf7ee}.wrong{border-color:#d76a5d;background:#fff0ee}
+.action{border:0;border-radius:10px;background:#d96e3f;color:#fff !important;-webkit-text-fill-color:#fff;padding:11px 17px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+#score{font-weight:bold;font-size:18px;color:#9a4d2d;margin-top:15px}
+footer{text-align:center;color:#a18b7d;font-size:12px;padding:25px}
+@media(max-width:600px){header h1{font-size:26px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>🍕 피자 탐구</h1><p>다양한 피자의 종류와 세계 여러 지역의 피자를 알아봐요!</p></header>
+<main>
+<section id="home">
+ <div class="home-grid">
+  <button class="home-card" onclick="showPanel('types')"><span class="emoji">🍕</span><h2>피자 종류</h2><p>여러 가지 피자의 재료와 특징을 알아봐요.</p></button>
+  <button class="home-card" onclick="showPanel('world')"><span class="emoji">🌎</span><h2>세계 피자</h2><p>나라와 지역마다 다른 피자 문화를 살펴봐요.</p></button>
+  <button class="home-card" onclick="showPanel('quiz')"><span class="emoji">🧩</span><h2>피자 퀴즈</h2><p>배운 내용을 재미있는 퀴즈로 확인해요.</p></button>
+ </div>
+</section>
+
+<section id="types" class="panel">
+ <button class="back" onclick="goHome()">← 첫 화면으로</button>
+ <h2>🍕 피자 종류</h2><p class="intro">피자는 토핑, 치즈, 도우, 조리 방법에 따라 여러 종류로 나뉘어요. 아래 25가지 피자의 특징을 살펴보세요.</p>
+ <input id="search" placeholder="피자 이름 검색하기" oninput="renderPizzas()">
+ <select id="category" onchange="renderPizzas()"><option value="전체">전체 종류</option><option>기본</option><option>고기</option><option>채소·해산물</option><option>특별·디저트</option></select>
+ <div id="pizzaList" class="pizza-grid"></div>
+</section>
+
+<section id="world" class="panel">
+ <button class="back" onclick="goHome()">← 첫 화면으로</button>
+ <h2>🌎 세계 피자</h2>
+ <p class="intro">피자는 이탈리아에서 시작해 세계 여러 나라로 퍼졌어요. 각 지역은 현지의 식재료와 식문화에 맞게 도우의 두께, 모양, 토핑을 다르게 발전시켰답니다. 아래 지역별 특징을 비교해 보세요.</p>
+ <div class="world-grid">
+  <article class="world-card"><span class="tag">이탈리아 · 나폴리</span><h3>나폴리 피자</h3><div class="place">이탈리아 남부 캄파니아주 나폴리</div><p>피자의 대표적인 원형으로 알려져 있어요. 도우 가장자리는 폭신하고 가운데는 얇으며, 토마토와 모차렐라 치즈, 바질처럼 간단한 재료를 사용해요. 높은 온도의 화덕에서 짧은 시간 구워내는 것이 특징이에요.</p></article>
+  <article class="world-card"><span class="tag">이탈리아 · 로마</span><h3>로마식 피자</h3><div class="place">이탈리아 중부 라치오주 로마</div><p>나폴리식보다 도우가 얇고 바삭한 편이에요. 둥근 모양으로 만들기도 하고, 길쭉한 직사각형 모양으로 구워 무게에 따라 잘라 판매하기도 해요.</p></article>
+  <article class="world-card"><span class="tag">미국 · 뉴욕</span><h3>뉴욕 스타일 피자</h3><div class="place">미국 동부 뉴욕시</div><p>넓고 얇은 도우를 사용하며 한 조각이 커요. 손으로 반으로 접어 먹기도 해요. 토마토소스와 모차렐라 치즈를 기본으로 하고, 간단한 토핑을 올리는 경우가 많아요.</p></article>
+  <article class="world-card"><span class="tag">미국 · 시카고</span><h3>시카고 딥디시 피자</h3><div class="place">미국 중서부 일리노이주 시카고</div><p>높은 팬에 도우를 깔아 그릇처럼 만든 뒤 치즈와 토핑을 듬뿍 넣어요. 소스를 위쪽에 올려 굽는 경우가 많고, 두껍고 파이처럼 깊은 모양이 특징이에요.</p></article>
+  <article class="world-card"><span class="tag">미국 · 디트로이트</span><h3>디트로이트 스타일 피자</h3><div class="place">미국 중서부 미시간주 디트로이트</div><p>직사각형 팬에 구워 네모난 모양으로 잘라 먹어요. 도우는 두툼하고 속은 폭신하며, 가장자리에 치즈가 닿아 바삭하게 구워지는 것이 특징이에요.</p></article>
+  <article class="world-card"><span class="tag">한국 · 전국</span><h3>한국식 피자</h3><div class="place">대한민국 여러 지역</div><p>불고기, 고구마 무스, 감자, 옥수수 등 한국에서 익숙한 재료를 토핑으로 활용해요. 달콤하고 짭짤한 맛을 함께 내거나 여러 토핑을 풍성하게 올리는 종류가 많아요.</p></article>
+  <article class="world-card"><span class="tag">일본 · 도쿄·오사카 등</span><h3>일본식 피자</h3><div class="place">일본 여러 지역</div><p>옥수수, 감자, 마요네즈, 해산물 등 일본에서 즐겨 먹는 재료를 활용해요. 명란이나 떡을 올린 피자처럼 일본의 식재료를 응용한 메뉴도 볼 수 있어요.</p></article>
+  <article class="world-card"><span class="tag">브라질 · 상파울루</span><h3>브라질식 피자</h3><div class="place">브라질 남동부 상파울루</div><p>이탈리아 이민자들의 영향으로 피자 문화가 발달했어요. 치즈와 햄, 토마토 등 다양한 토핑을 사용하고, 지역에 따라 삶은 달걀이나 옥수수 등을 올리기도 해요. 달콤한 초콜릿 피자도 인기가 있어요.</p></article>
+  <article class="world-card"><span class="tag">튀르키예 · 여러 지역</span><h3>라흐마준</h3><div class="place">튀르키예 남동부를 포함한 여러 지역</div><p>얇고 둥근 반죽 위에 다진 고기, 토마토, 양파, 허브 등을 얇게 펴서 구워요. 피자와 비슷해 보이지만 튀르키예의 전통 음식으로, 레몬즙과 채소를 곁들여 말아 먹기도 해요.</p></article>
+  <article class="world-card"><span class="tag">레바논 · 중동</span><h3>마나키시</h3><div class="place">레바논과 주변 중동 지역</div><p>둥근 빵 반죽 위에 자타르라는 허브와 향신료 혼합물, 치즈, 다진 고기 등을 올려 구워요. 아침 식사나 간식으로 자주 먹으며 피자와 닮은 중동의 빵 음식이에요.</p></article>
+  <article class="world-card"><span class="tag">프랑스 · 알자스</span><h3>타르트 플람베</h3><div class="place">프랑스 동부 알자스 지역</div><p>매우 얇은 반죽에 크림, 양파, 베이컨 등을 올려 높은 온도에서 구워요. 프랑스 알자스와 독일 접경 지역의 음식으로, 바삭하고 얇은 점이 특징이에요.</p></article>
+  <article class="world-card"><span class="tag">호주 · 여러 지역</span><h3>호주식 피자</h3><div class="place">호주 시드니·멜버른 등</div><p>다양한 이민 문화가 어우러져 토핑 선택이 자유로운 편이에요. 햄, 베이컨, 달걀, 파인애플 등을 올린 피자도 볼 수 있고, 지역과 가게에 따라 재료와 스타일이 달라요.</p></article>
+ </div>
+</section>
+
+<section id="quiz" class="panel">
+ <button class="back" onclick="goHome()">← 첫 화면으로</button>
+ <h2>🧩 피자 퀴즈</h2><p class="intro">문제를 읽고 정답이라고 생각하는 답을 눌러 보세요!</p>
+ <div id="quizArea">
+  <div class="quiz-question">
+   <span class="tag">1 / 10번 문제</span>
+   <h3>마르게리타 피자의 대표적인 재료 조합은?</h3>
+   <button class="option" onclick="answer(0)">1. 토마토, 모차렐라, 바질</button>
+   <button class="option" onclick="answer(1)">2. 감자, 옥수수, 햄</button>
+   <button class="option" onclick="answer(2)">3. 초콜릿, 사과, 계피</button>
+   <button class="option" onclick="answer(3)">4. 새우, 오징어, 조개</button>
+   <p id="feedback"></p>
+  </div>
+ </div><div id="score"></div><button id="restart" class="action" onclick="startQuiz()" style="display:none">다시 풀기</button>
+</section>
+</main>
+<footer>🍕 재미있는 피자 탐구 시간!</footer>
+<script>
+const pizzas=[
+["마르게리타","기본","토마토소스, 모차렐라 치즈, 바질을 올린 이탈리아식 피자예요."],
+["페퍼로니","고기","매콤하고 짭짤한 페퍼로니 소시지를 듬뿍 올려요."],
+["콤비네이션","고기","햄, 소시지, 버섯, 피망 등 여러 토핑을 함께 올려요."],
+["치즈 피자","기본","토마토소스와 치즈를 중심으로 만든 가장 기본적인 피자예요."],
+["불고기 피자","고기","달콤짭짤하게 양념한 불고기를 토핑으로 사용해요."],
+["고구마 피자","특별·디저트","고구마 무스나 고구마 조각을 올려 달콤한 맛을 내요."],
+["버섯 피자","채소·해산물","양송이버섯이나 새송이버섯 등 다양한 버섯을 올려요."],
+["하와이안 피자","특별·디저트","햄과 파인애플을 함께 올려 달콤새콤한 맛을 내요."],
+["미트 러버","고기","페퍼로니, 햄, 소시지, 베이컨 등 여러 고기 토핑을 사용해요."],
+["베지테리언 피자","채소·해산물","피망, 양파, 올리브, 버섯 등 채소를 중심으로 만들어요."],
+["마리나라","기본","토마토, 마늘, 오레가노, 올리브오일을 사용하며 치즈를 넣지 않는 전통 피자예요."],
+["콰트로 포르마지","기본","네 가지 치즈를 조합해 진하고 풍부한 치즈 맛을 내요."],
+["화이트 피자","기본","토마토소스 대신 크림이나 치즈를 바탕으로 만드는 피자예요."],
+["BBQ 치킨 피자","고기","바비큐 소스와 닭고기, 양파 등을 올려 달콤짭짤해요."],
+["버팔로 치킨 피자","고기","매콤새콤한 버팔로 소스와 닭고기를 올려요."],
+["타코 피자","고기","타코의 재료처럼 다진 고기, 치즈, 토마토 등을 올려요."],
+["시푸드 피자","채소·해산물","새우, 오징어, 조개 등 해산물을 토핑으로 사용해요."],
+["포테이토 피자","채소·해산물","감자와 베이컨, 치즈 등을 올려 고소하게 만들어요."],
+["루꼴라 피자","채소·해산물","구운 피자 위에 향긋하고 쌉싸름한 루꼴라를 올려요."],
+["올리브 피자","채소·해산물","짭짤한 올리브를 토핑으로 사용해 풍미를 더해요."],
+["옥수수 피자","채소·해산물","달콤한 옥수수 알갱이를 올려 톡톡 씹히는 맛을 내요."],
+["초콜릿 디저트 피자","특별·디저트","초콜릿이나 초콜릿 소스를 올린 달콤한 디저트 피자예요."],
+["애플 시나몬 피자","특별·디저트","사과와 계피를 사용해 달콤하고 향긋하게 만들어요."],
+["고르곤졸라 피자","기본","풍미가 강한 고르곤졸라 치즈를 올리고 꿀을 곁들이기도 해요."],
+["칼초네","특별·디저트","반죽을 반달 모양으로 접어 속에 치즈와 여러 재료를 넣고 구워요."]
+];
+function showPanel(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='quiz'){startQuiz();}window.scrollTo(0,0)}
+function goHome(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function renderPizzas(){let q=document.getElementById('search').value.trim().toLowerCase(),c=document.getElementById('category').value;let filtered=pizzas.filter(p=>(p[0].toLowerCase().includes(q)||p[2].toLowerCase().includes(q))&&(c==='전체'||p[1]===c));document.getElementById('pizzaList').innerHTML=filtered.map(p=>`<article class="pizza-card"><span class="tag">${p[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p></article>`).join('')||'<p>검색 결과가 없어요.</p>'}
+const questions=[
+["마르게리타 피자의 대표적인 재료 조합은?","토마토, 모차렐라, 바질","감자, 옥수수, 햄","초콜릿, 사과, 계피","새우, 오징어, 조개",0,"마르게리타는 토마토, 모차렐라 치즈, 바질을 사용해요."],
+["뉴욕 스타일 피자의 특징은?","작고 두꺼운 원형","크고 얇아 접어 먹기도 함","속을 반죽으로 완전히 감쌈","달콤한 초콜릿 토핑",1,"뉴욕식 피자는 넓고 얇은 조각이 특징이에요."],
+["시카고 딥디시 피자는 어느 나라에서 발달했을까요?","이탈리아","일본","미국","브라질",2,"시카고 딥디시는 미국 시카고에서 발달했어요."],
+["고구마 피자의 주된 특징은?","달콤한 고구마 토핑","매운 고추 토핑","생선 토핑","레몬 토핑",0,"고구마 무스나 고구마 조각을 사용해 달콤해요."],
+["피자의 시작과 관련이 깊은 나라는?","호주","이탈리아","캐나다","브라질",1,"오늘날 잘 알려진 피자는 이탈리아에서 발전했어요."],
+["칼초네는 어떤 모양으로 만드는 음식일까요?","반죽을 접어 속을 감싼 모양","네모난 얇은 과자 모양","꼬치에 꽂은 모양","컵에 담은 모양",0,"칼초네는 반죽을 반달 모양으로 접어 속재료를 넣어요."],
+["일본식 피자에서 볼 수 있는 재료는?","명란이나 떡","김치만","망고만","민트 사탕",0,"일본에서는 명란이나 떡 같은 재료를 활용하기도 해요."],
+["로마식 피자의 일반적인 특징은?","도우가 얇고 바삭한 편","깊은 팬에 아주 두껍게 굽기","반죽을 튀기기","차갑게 얼려 먹기",0,"로마식 피자는 얇고 바삭한 도우가 특징이에요."],
+["브라질식 피자에서 볼 수 있는 토핑은?","삶은 달걀이나 옥수수","김과 미역만","민트와 오이","팥빙수",0,"브라질에서는 지역에 따라 달걀이나 옥수수도 올려요."],
+["튀르키예의 라흐마준은 어떤 음식과 비슷할까요?","얇은 반죽 위에 고기와 채소를 올려 구운 음식","차가운 과일 샐러드","쌀로 만든 케이크","국수 요리",0,"라흐마준은 얇은 반죽 위에 양념한 고기 등을 올려 구워요."]
+];
+let quizStarted=false,answers=[],current=0,score=0;
+function startQuiz(){quizStarted=true;answers=[];current=0;score=0;document.getElementById('score').textContent='';document.getElementById('restart').style.display='none';renderQuestion()}
+function renderQuestion(){let area=document.getElementById('quizArea');if(current>=questions.length){area.innerHTML=`<h3>퀴즈 완료!</h3><p>총 ${questions.length}문제 중 <b>${score}문제</b>를 맞혔어요.</p>`;document.getElementById('score').textContent=score===questions.length?'완벽해요! 피자 박사네요 🍕':'참 잘했어요! 다시 도전해 봐요.';document.getElementById('restart').style.display='inline-block';return}
+let q=questions[current];area.innerHTML=`<div class="quiz-question"><span class="tag">${current+1} / ${questions.length}번 문제</span><h3>${q[0]}</h3>${q.slice(1,5).map((v,i)=>`<button class="option" onclick="answer(${i})">${i+1}. ${v}</button>`).join('')}<p id="feedback"></p></div>`}
+function answer(n){if(current>=questions.length)return;let q=questions[current],opts=document.querySelectorAll('#quizArea .option');opts.forEach((b,i)=>{b.disabled=true;if(i===q[5])b.classList.add('correct');else if(i===n)b.classList.add('wrong')});if(n===q[5])score++;document.getElementById('feedback').innerHTML=(n===q[5]?'정답이에요! ':'아쉬워요. 정답은 '+q[q[5]+1]+'이에요. ')+q[6]+`<br><button class="action" onclick="nextQuestion()">다음 문제</button>`}
+function nextQuestion(){current++;renderQuestion()}
+renderPizzas();
+</script>
+</body>
+</html>
